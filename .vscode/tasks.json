@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Job Tracker: API",
+      "type": "shell",
+      "command": "$fnm = Get-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\WinGet\\Packages\\Schniz.fnm_*\\fnm.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName; if ($fnm) { & $fnm env --shell powershell --use-on-cd | Out-String | Invoke-Expression }; npm.cmd run dev",
+      "options": {
+        "cwd": "${workspaceFolder}\\server",
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-Command"]
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "group": "job-tracker",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "Job Tracker: Client",
+      "type": "shell",
+      "command": "$fnm = Get-ChildItem \"$env:LOCALAPPDATA\\Microsoft\\WinGet\\Packages\\Schniz.fnm_*\\fnm.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName; if ($fnm) { & $fnm env --shell powershell --use-on-cd | Out-String | Invoke-Expression }; npm.cmd run dev",
+      "options": {
+        "cwd": "${workspaceFolder}\\client",
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-Command"]
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "group": "job-tracker",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "Job Tracker: Start All",
+      "dependsOn": ["Job Tracker: API", "Job Tracker: Client"],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
